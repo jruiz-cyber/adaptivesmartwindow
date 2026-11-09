@@ -14,9 +14,24 @@ export default function App() {
         >
           Schedules
         </button1>
-        <span>Sensors</span>
-        <span>Weather</span>
-        <span>Settings</span>
+        <button1 
+          className="header-btn" 
+          onClick={() => setCurrentPage('sensors')}
+        >
+          Sensors
+        </button1>
+        <button1 
+          className="header-btn" 
+          onClick={() => setCurrentPage('weather')}
+        >
+          Weather
+        </button1>
+        <button1 
+          className="header-btn" 
+          onClick={() => setCurrentPage('settings')}
+        >
+          Settings
+        </button1>
       </header>
 
       <main>
