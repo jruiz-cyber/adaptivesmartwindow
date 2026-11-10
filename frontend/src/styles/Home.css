@@ -1,0 +1,223 @@
+
+/* Home page */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Home heading */
+
+.home-heading h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.home-heading p {
+  margin: 0;
+  color: #526174;
+}
+
+
+/* Device status */
+
+.connection-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  padding: 20px 24px;
+  background: #f8f7f9;
+  border: 1px solid #dce3ed;
+  border-radius: 16px;
+}
+
+.connection-status h3 {
+  margin: 0 0 8px;
+}
+
+.connection-status p {
+  margin: 0;
+  color: #526174;
+}
+
+.status-connected,
+.status-disconnected {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-connected {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-disconnected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* Sensor Information */
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 16px;
+}
+
+.sensor-card {
+  padding: 24px;
+  background: #f8f7f9;
+  border: 1px solid #dce3ed;
+  border-radius: 16px;
+}
+
+.sensor-card h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #526174;
+}
+
+.reading {
+  margin: 16px 0;
+  font-size: 32px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.sensor-description {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+
+/* Window Controls */
+
+.window-controls {
+  padding: 24px;
+  background: #f8f7f9;
+  border: 1px solid #dce3ed;
+  border-radius: 16px;
+}
+
+.window-controls h2 {
+  margin: 0 0 8px;
+}
+
+.window-controls p {
+  color: #526174;
+}
+
+\\ Window Slider
+
+.window-position {
+  margin-top: 24px;
+}
+
+.window-position label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.window-position input {
+  display: block;
+  width: 100%;
+  margin: 16px 0 8px;
+  accent-color: #365edc;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+/* Buttons for the Window */
+
+.button-row {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.button-row button {
+  min-height: 44px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.open-button {
+  background: #365edc;
+}
+
+.open-button:hover {
+  background: #284bb8;
+}
+
+.close-button {
+  background: #475569;
+}
+
+.close-button:hover {
+  background: #334155;
+}
+
+/* Demo notification */
+
+.control-note {
+  margin-top: 20px;
+  font-size: 13px;
+  font-style: italic;
+  color: #64748b;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+  .home-heading h2 {
+    font-size: 22px;
+  }
+
+  .sensor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .connection-status {
+    align-items: flex-start;
+  }
+
+  .window-controls {
+    padding: 20px;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .button-row button {
+    width: 100%;
+  }
+
+}
