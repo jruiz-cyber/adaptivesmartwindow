@@ -6,11 +6,25 @@ import Home from './pages/Home';
 import Schedules from './pages/Schedules';
 import Sensors from './pages/Sensors';
 import Weather from './pages/Weather';
+import Settings from './pages/Settings';
 
 import './App.css';
 
 // Each entry represents a navigation button
 const navigation = ['schedules', 'sensors', 'weather', 'settings'];
+const DEVICE_STORAGE_KEY = 'adaptive-window-device';
+
+function loadDevice() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DEVICE_STORAGE_KEY));
+    return {
+      name: typeof saved?.name === 'string' ? saved.name : '',
+      id: typeof saved?.id === 'string' ? saved.id : '',
+    };
+  } catch {
+    return { name: '', id: '' };
+  }
+}
 
 export default function App() {
 
@@ -19,29 +33,35 @@ export default function App() {
 
   // Keeps track of which page the user selected
   const [currentPage, setCurrentPage] = useState('home');
+  const [device, setDevice] = useState(loadDevice);
+  const deviceConnected = false;
+
+  function saveDevice(nextDevice) {
+    localStorage.setItem(DEVICE_STORAGE_KEY, JSON.stringify(nextDevice));
+    setDevice(nextDevice);
+  }
 
   return (
-    <div className="app">
+    <div className={currentPage === 'schedules' || currentPage === 'sensors' ? 'app app-wide' : 'app'}>
 
       {/* Main application header */}
       <header className="header">
         <h1>
           {/* Clicking the project name returns to Home */}
-          <button1
+          <button
             type="button"
             className="brand-button"
             onClick={() => setCurrentPage('home')}
-            aria-label="Home Dashboard"
           >
             Adaptive Smart Window
-          </button1>
+          </button>
         </h1>
 
         {/* Create a navigation button for each page */}
         <nav className="nav-buttons" aria-label="Main navigation">
 
           {navigation.map((page) => (
-            <button1
+            <button
               key={page}
               type="button"
 
@@ -56,7 +76,7 @@ export default function App() {
             >
               {/* Capitalize the first letter */}
               {page.charAt(0).toUpperCase() + page.slice(1)}
-            </button1>
+            </button>
           ))}
 
         </nav>
@@ -70,6 +90,8 @@ export default function App() {
           <Home
             opening={opening}
             setOpening={setOpening}
+            deviceName={device.name}
+            deviceConnected={deviceConnected}
           />
         )}
 
@@ -88,12 +110,8 @@ export default function App() {
           <Weather />
         )}
 
-        {/* Settings Page - Not developed yet */}
         {currentPage === 'settings' && (
-          <section className="page-placeholder">
-            <h2>Settings</h2>
-            <p>Settings page is under development.</p>
-          </section>
+          <Settings device={device} deviceConnected={deviceConnected} onSaveDevice={saveDevice} />
         )}
 
       </main>

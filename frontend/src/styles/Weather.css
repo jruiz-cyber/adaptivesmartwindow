@@ -1,5 +1,5 @@
 .weather-page {
-  color: #222b3e;
+  color: var(--color-ink);
 }
 
 /* Weather Heading */
@@ -19,7 +19,7 @@
 
 .weather-heading p,
 .weather-muted {
-  color: #617087;
+  color: var(--color-muted);
 }
 
 .weather-heading p {
@@ -28,8 +28,8 @@
 
 /* Refresh Button */
 .weather-page .weather-refresh {
-  background: #4d61dd;
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   border: 0;
   border-radius: 9px;
   padding: 11px 18px;
@@ -41,10 +41,14 @@
   cursor: wait;
 }
 
+.weather-page .weather-refresh:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
 /* Error Message */
 .weather-error {
-  background: #fce8e8;
-  color: #8d2424;
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
   padding: 14px;
   border-radius: 10px;
 }
@@ -54,8 +58,8 @@
 .weather-card,
 .weather-rain-panel,
 .weather-forecast {
-  background: rgb(248, 247, 249);
-  border: 1px solid #dce3ed;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 }
 
@@ -67,15 +71,17 @@
   gap: 20px;
   padding: 28px;
   margin-bottom: 18px;
+  background: linear-gradient(110deg, var(--color-sky), var(--color-surface));
 }
 
 .weather-eyebrow {
   font-weight: 600;
-  color: #526174;
+  color: var(--color-muted);
   margin: 0 0 10px;
 }
 
 .weather-temperature {
+  color: var(--color-sky-ink);
   font-size: 56px;
   line-height: 1.1;
   font-weight: 700;
@@ -91,14 +97,14 @@
   display: grid;
   gap: 8px;
   text-align: right;
-  color: #617087;
+  color: var(--color-muted);
   font-size: 13px;
 }
 
 .weather-location {
   font-size: 16px;
   font-weight: 600;
-  color: #222b3e;
+  color: var(--color-ink);
 }
 
 /* Weather Statistics */
@@ -115,7 +121,7 @@
 
 .weather-card h3 {
   font-size: 16px;
-  color: #526174;
+  color: var(--color-muted);
   margin: 0;
 }
 
@@ -159,13 +165,13 @@
 }
 
 .weather-status-rain {
-  background: #fce8e8;
-  color: #972828;
+  background: var(--color-sky);
+  color: var(--color-sky-ink);
 }
 
 .weather-status-dry {
-  background: #e2f3e8;
-  color: #246c41;
+  background: var(--color-mint);
+  color: var(--color-success);
 }
 
 /* Five-Day Weather Forecast */
@@ -178,8 +184,8 @@
 .weather-forecast-day {
   padding: 15px;
   border-radius: 10px;
-  border: 1px solid #dce3ed;
-  background: white;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .weather-forecast-day p {
@@ -189,12 +195,12 @@
 
 /* Weather API Attribution */
 .weather-attribution {
-  color: #617087;
+  color: var(--color-muted);
   font-size: 13px;
 }
 
 .weather-attribution a {
-  color: #365edc;
+  color: var(--color-primary);
 }
 
 /* Tablet Responsiveness */

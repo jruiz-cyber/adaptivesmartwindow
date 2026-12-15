@@ -1,0 +1,158 @@
+.schedule-list,
+.feature-form,
+.schedule-form-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.schedule-card {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+}
+
+.schedule-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.schedule-details p,
+.empty-state p {
+  margin-top: 6px;
+}
+
+.schedule-title-row,
+.schedule-actions,
+.empty-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-state {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.status-chip {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-on {
+  background: var(--color-mint);
+  color: var(--color-success);
+}
+
+.status-off {
+  background: var(--color-neutral);
+  color: var(--color-muted);
+}
+
+.schedule-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.schedule-times > div {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--color-sky);
+  color: var(--color-sky-ink);
+}
+
+.schedule-times > div:first-child {
+  background: var(--color-sun);
+  color: var(--color-sun-ink);
+}
+
+.schedule-times dt {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.schedule-times dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-card .schedule-actions button {
+  padding-inline: 12px;
+}
+
+.day-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.day-fieldset legend {
+  padding: 0;
+}
+
+.day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.day-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.day-choice.chosen {
+  border-color: var(--color-primary);
+  background: var(--color-mint);
+  color: var(--color-primary-hover);
+}
+
+.day-choice input {
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+@media (min-width: 640px) {
+  .schedule-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .schedule-card .schedule-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  .schedule-form-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .feature-form .form-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 880px) {
+  .schedule-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 24px;
+  }
+
+  .schedule-card .schedule-actions {
+    grid-column: auto;
+  }
+}

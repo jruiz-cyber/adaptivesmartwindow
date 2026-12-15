@@ -4,6 +4,11 @@
   padding: 24px;
 }
 
+.app-wide {
+  max-width: 1320px;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -11,15 +16,66 @@
   flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .header h1 {
   margin: 0;
-  font-size: 24px;
+  font-size: clamp(19px, 3vw, 24px);
+}
+
+.header .brand-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  color: var(--color-primary-hover);
+  font-weight: 700;
+  text-align: left;
+}
+
+.brand-button::before {
+  content: "";
+  flex: 0 0 32px;
+  height: 32px;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  background: linear-gradient(var(--color-primary), var(--color-primary)) center / 2px 100% no-repeat,
+    linear-gradient(var(--color-primary), var(--color-primary)) center / 100% 2px no-repeat,
+    linear-gradient(135deg, var(--color-sun) 48%, var(--color-sky) 52%);
+}
+
+.nav-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.nav-buttons .nav-btn {
+  padding-inline: clamp(8px, 1.5vw, 16px);
+  background: transparent;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.nav-buttons .nav-btn:hover {
+  background: var(--color-mint);
+  color: var(--color-primary-hover);
+}
+
+.nav-buttons .nav-btn.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .demo-label {
-  color: #526174;
+  color: var(--color-muted);
 }
 
 .sensor-grid {
@@ -32,14 +88,39 @@
 .sensor-card,
 .window-controls {
   padding: 24px;
-  background: rgb(248, 247, 249);
-  border: 1px solid #dce3ed;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 }
 
 .sensor-card h3 {
   margin-top: 0;
   font-size: 16px;
+}
+
+.temperature-card {
+  --sensor-tint: var(--color-sun);
+  --sensor-ink: var(--color-sun-ink);
+}
+
+.humidity-card {
+  --sensor-tint: var(--color-sky);
+  --sensor-ink: var(--color-sky-ink);
+}
+
+.position-card {
+  --sensor-tint: var(--color-mint);
+  --sensor-ink: var(--color-primary-hover);
+}
+
+.home-page .sensor-card,
+.feature-page .settings-grid .feature-card {
+  background: var(--sensor-tint, var(--color-surface));
+}
+
+.home-page .sensor-card .reading,
+.settings-grid .feature-card h3 {
+  color: var(--sensor-ink, var(--color-ink));
 }
 
 .reading {
@@ -52,7 +133,7 @@
   display: block;
   width: 100%;
   margin: 24px 0 8px;
-  accent-color: #365edc;
+  accent-color: var(--color-primary);
 }
 
 .range-labels,
@@ -73,23 +154,12 @@ button {
   padding: 12px 20px;
   border: 0;
   border-radius: 8px;
-  background: #365edc;
-  color: white;
-  font: inherit;
-  cursor: pointer;
-}
-
-button1 {
-  min-height: 30px;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 30px;
-  background: #365edc;
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font: inherit;
   cursor: pointer;
 }
 
 button:hover {
-  background: #284bb8;
+  background: var(--color-primary-hover);
 }

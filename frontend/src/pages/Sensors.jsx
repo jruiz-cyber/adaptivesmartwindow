@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import '../styles/Feature.css';
 import '../styles/Sensors.css';
 
 const STORAGE_KEY = 'adaptive-window-sensor-limits';
 const DEFAULT_LIMITS = { temperatureMin: 65, temperatureMax: 85, humidityMin: 30, humidityMax: 65 };
 
-// Read saved user preferences; these values have NOT yet been sent to the ESP32.
+// Read saved user preferences;
 function loadLimits() {
   try {
     const value = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -59,11 +60,11 @@ export default function Sensors() {
           <p>Set the indoor temperature and humidity limits for automatic window control.</p>
         </div>
       </div>
-      <p className="info-note">The fields below are automation preferences, not current sensor readings. </p>
+      <p className="info-note">This browser stores your automation preferences. Sensor readings appear on the Home Dashboard.</p>
 
       <form onSubmit={saveLimits}>
         <div className="settings-grid">
-          <section className="feature-card">
+          <section className="feature-card temperature-card">
             <h3>Temperature Limits</h3>
             <p className="muted">Set the desired indoor temperature range.</p>
             <div className="form-grid">
@@ -79,7 +80,7 @@ export default function Sensors() {
               </div>
             </div>
           </section>
-          <section className="feature-card">
+          <section className="feature-card humidity-card">
             <h3>Humidity Limits</h3>
             <p className="muted">Set the desired indoor relative humidity range.</p>
             <div className="form-grid">
@@ -96,9 +97,11 @@ export default function Sensors() {
             </div>
           </section>
         </div>
-        {error && <p className="form-error" role="alert">{error}</p>}
-        {message && <p className="form-success" role="status">{message}</p>}
-        <div className="form-actions sensor-save"><button type="submit">Save Sensor Limits</button></div>
+        <div className="sensor-save">
+          {error && <p className="form-error" role="alert">{error}</p>}
+          {message && <p className="form-success" role="status">{message}</p>}
+          <button type="submit">Save Sensor Limits</button>
+        </div>
       </form>
     </section>
   );

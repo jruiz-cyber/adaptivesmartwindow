@@ -1,0 +1,86 @@
+.feature-page {
+  display: grid;
+  gap: 20px;
+}
+
+.feature-page .page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.feature-page h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3vw, 28px);
+}
+
+.feature-page h3,
+.feature-page p {
+  margin: 0;
+}
+
+.feature-page .page-heading p,
+.feature-page .muted {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.feature-page .feature-card {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 28px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.feature-page .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.feature-page .field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.feature-page input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.feature-page .secondary-button,
+.feature-page .danger-button {
+  border: 1px solid var(--color-control-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.feature-page .secondary-button:hover {
+  background: var(--color-mint);
+}
+
+.feature-page .danger-button,
+.feature-page .form-error {
+  color: var(--color-danger);
+}
+
+.feature-page .danger-button:hover {
+  background: var(--color-danger-surface);
+}
+
+.feature-page .form-success {
+  color: var(--color-success);
+}

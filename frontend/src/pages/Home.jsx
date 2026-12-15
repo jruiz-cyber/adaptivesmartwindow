@@ -1,11 +1,10 @@
 
 import '../styles/Home.css';
 
-export default function Home({ opening, setOpening }) {
+export default function Home({ opening, setOpening, deviceName, deviceConnected }) {
 
   const temperature = 85;
   const humidity = 30;
-  const deviceConnected = false;
 
   return (
     <div className="home-page">
@@ -23,7 +22,7 @@ export default function Home({ opening, setOpening }) {
           <h3>Device Status</h3>
 
           <p>
-            ESP32-S3 Microcontroller
+            {deviceName || 'ESP32-S3 Microcontroller'}
           </p>
         </div>
 
@@ -44,7 +43,7 @@ export default function Home({ opening, setOpening }) {
         aria-label="Sensor readings"
       >
 
-        <article className="sensor-card">
+        <article className="sensor-card temperature-card">
           <h3>Indoor Temperature</h3>
 
           <p className="reading">
@@ -56,7 +55,7 @@ export default function Home({ opening, setOpening }) {
           </p>
         </article>
 
-        <article className="sensor-card">
+        <article className="sensor-card humidity-card">
           <h3>Indoor Humidity</h3>
 
           <p className="reading">
@@ -68,7 +67,7 @@ export default function Home({ opening, setOpening }) {
           </p>
         </article>
 
-        <article className="sensor-card">
+        <article className="sensor-card position-card">
           <h3>Window Position</h3>
 
           <p className="reading">

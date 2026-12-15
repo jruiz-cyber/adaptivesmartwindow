@@ -1,0 +1,49 @@
+.settings-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.settings-grid .feature-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.settings-grid .form-grid {
+  margin-top: 10px;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.settings-grid input[type="number"] {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-page .info-note {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--color-mint);
+  color: var(--color-primary-hover);
+  line-height: 1.5;
+}
+
+.sensor-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.sensor-save p {
+  flex: 1 1 280px;
+  line-height: 1.5;
+}
+
+@media (min-width: 680px) {
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

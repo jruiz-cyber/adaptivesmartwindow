@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import '../styles/Feature.css';
 import '../styles/Schedules.css';
 
 // Days are stored as short IDs to make weekly schedules easy to save and send later.
@@ -12,7 +13,7 @@ const EMPTY_FORM = {
   days: ['mon', 'tue', 'wed', 'thu', 'fri'], enabled: true,
 };
 
-// Read saved schedules from this browser. This is NOT ESP32 storage or synchronization.
+// Read saved schedules from this browser. 
 function loadSchedules() {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -36,7 +37,7 @@ export default function Schedules() {
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState('');
 
-  // Save changes locally. ESP32 synchronization can be added in this function later.
+  // Save changes locally. 
   function updateSchedules(next) {
     setSchedules(next);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); }
@@ -107,60 +108,31 @@ export default function Schedules() {
           <h2>Schedules</h2>
           <p>Choose when your smart window should open and close automatically.</p>
         </div>
-        <button type="button" onClick={openNewForm}>+ Add Schedule</button>
+        {schedules.length > 0 && !showForm && (
+          <button type="button" onClick={openNewForm}>+ Add Schedule</button>
+        )}
       </div>
 
-      {/* Local persistence is a frontend demo, not a command to the motor. */}
-      <p className="info-note"></p>
-
-      {schedules.length === 0 ? (
-        <div className="feature-card empty-state">
-          <h3>No schedules yet</h3>
-          <p>Add your first schedule, such as opening at 7:00 AM and closing at 9:00 AM.</p>
-          <button type="button" onClick={openNewForm}>+ Create Schedule</button>
-        </div>
-      ) : (
-        <div className="schedule-list">
-          {schedules.map((schedule) => (
-            <article className="feature-card schedule-card" key={schedule.id}>
-              <div className="schedule-details">
-                <div className="schedule-title-row">
-                  <h3>{schedule.name}</h3>
-                  <span className={`status-chip ${schedule.enabled ? 'status-on' : 'status-off'}`}>
-                    {schedule.enabled ? 'Enabled' : 'Paused'}
-                  </span>
-                </div>
-                <p><strong>Open:</strong> {readableTime(schedule.openTime)} <span className="time-separator">·</span> <strong>Close:</strong> {readableTime(schedule.closeTime)}</p>
-                <p className="muted">{DAYS.filter(([id]) => schedule.days.includes(id)).map(([, label]) => label).join(', ')}</p>
-              </div>
-              <div className="schedule-actions">
-                <button type="button" className="secondary-button" onClick={() => toggleEnabled(schedule.id)}>
-                  {schedule.enabled ? 'Pause' : 'Enable'}
-                </button>
-                <button type="button" className="secondary-button" onClick={() => editSchedule(schedule)}>Edit</button>
-                <button type="button" className="danger-button" onClick={() => deleteSchedule(schedule.id)}>Delete</button>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-
       {showForm && (
-        <form className="feature-card feature-form" onSubmit={saveSchedule}>
+        <form key={editingId} className="feature-card feature-form" onSubmit={saveSchedule}>
           <h3>{editingId ? 'Edit Schedule' : 'New Schedule'}</h3>
-          <label className="field-label" htmlFor="schedule-name">Schedule name</label>
-          <input id="schedule-name" type="text" maxLength={60} placeholder="Morning ventilation"
-            value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
-          <div className="form-grid">
+          <div className="schedule-form-fields">
             <div>
-              <label className="field-label" htmlFor="open-time">Open window at</label>
-              <input id="open-time" type="time" required value={form.openTime}
-                onChange={(event) => setForm({ ...form, openTime: event.target.value })} />
+              <label className="field-label" htmlFor="schedule-name">Schedule name</label>
+              <input id="schedule-name" type="text" maxLength={60} placeholder="Morning ventilation" autoFocus
+                value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
             </div>
-            <div>
-              <label className="field-label" htmlFor="close-time">Close window at</label>
-              <input id="close-time" type="time" required value={form.closeTime}
-                onChange={(event) => setForm({ ...form, closeTime: event.target.value })} />
+            <div className="form-grid">
+              <div>
+                <label className="field-label" htmlFor="open-time">Open window at</label>
+                <input id="open-time" type="time" required value={form.openTime}
+                  onChange={(event) => setForm({ ...form, openTime: event.target.value })} />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="close-time">Close window at</label>
+                <input id="close-time" type="time" required value={form.closeTime}
+                  onChange={(event) => setForm({ ...form, closeTime: event.target.value })} />
+              </div>
             </div>
           </div>
           <fieldset className="day-fieldset">
@@ -176,11 +148,54 @@ export default function Schedules() {
             </div>
           </fieldset>
           {error && <p className="form-error" role="alert">{error}</p>}
-          <div className="form-actions">
+          <div className="form-actions schedule-actions">
             <button type="submit">Save Schedule</button>
             <button type="button" className="secondary-button" onClick={() => { setShowForm(false); setError(''); }}>Cancel</button>
           </div>
         </form>
+      )}
+
+      {schedules.length > 0 ? (
+        <div className="schedule-list">
+          {schedules.map((schedule) => (
+            <article className="feature-card schedule-card" key={schedule.id}>
+              <div className="schedule-details">
+                <div className="schedule-title-row">
+                  <h3>{schedule.name}</h3>
+                  <span className={`status-chip ${schedule.enabled ? 'status-on' : 'status-off'}`}>
+                    {schedule.enabled ? 'Enabled' : 'Paused'}
+                  </span>
+                </div>
+                <p className="muted">{DAYS.filter(([id]) => schedule.days.includes(id)).map(([, label]) => label).join(', ')}</p>
+              </div>
+              <dl className="schedule-times">
+                <div>
+                  <dt>Opens</dt>
+                  <dd>{readableTime(schedule.openTime)}</dd>
+                </div>
+                <div>
+                  <dt>Closes</dt>
+                  <dd>{readableTime(schedule.closeTime)}</dd>
+                </div>
+              </dl>
+              <div className="schedule-actions">
+                <button type="button" className="secondary-button" onClick={() => toggleEnabled(schedule.id)}>
+                  {schedule.enabled ? 'Disable' : 'Enable'}
+                </button>
+                <button type="button" className="secondary-button" onClick={() => editSchedule(schedule)}>Edit</button>
+                <button type="button" className="danger-button" onClick={() => deleteSchedule(schedule.id)}>Delete</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : !showForm && (
+        <div className="feature-card empty-state">
+          <div>
+            <h3>No schedules yet</h3>
+            <p className="muted">Add your first schedule, such as opening at 7:00 AM and closing at 9:00 AM.</p>
+          </div>
+          <button type="button" onClick={openNewForm}>+ Create Schedule</button>
+        </div>
       )}
     </section>
   );

@@ -1,8 +1,27 @@
 
 :root {
+  --color-page: #f1f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #182f2a;
+  --color-muted: #4b625b;
+  --color-border: #cfddd6;
+  --color-control-border: #698176;
+  --color-primary: #176457;
+  --color-primary-hover: #114b41;
+  --color-on-primary: #ffffff;
+  --color-mint: #e1f1e9;
+  --color-sun: #fff2d8;
+  --color-sun-ink: #764700;
+  --color-sky: #e4f1f8;
+  --color-sky-ink: #245a76;
+  --color-success: #1e643f;
+  --color-danger: #8f2e33;
+  --color-danger-surface: #fbe7e6;
+  --color-neutral: #e8efec;
+
   font-family: Arial, Helvetica, sans-serif;
-  color: #1e293b;
-  background: #ffffff;
+  color: var(--color-ink);
+  background: var(--color-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,9 +35,16 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: linear-gradient(150deg, var(--color-sun), transparent 26rem),
+    linear-gradient(210deg, var(--color-sky), transparent 36rem);
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }

@@ -16,7 +16,7 @@
 
 .home-heading p {
   margin: 0;
-  color: #526174;
+  color: var(--color-muted);
 }
 
 
@@ -30,8 +30,8 @@
   gap: 16px;
 
   padding: 20px 24px;
-  background: #f8f7f9;
-  border: 1px solid #dce3ed;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 }
 
@@ -41,7 +41,7 @@
 
 .connection-status p {
   margin: 0;
-  color: #526174;
+  color: var(--color-muted);
 }
 
 .status-connected,
@@ -53,13 +53,13 @@
 }
 
 .status-connected {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--color-mint);
+  color: var(--color-success);
 }
 
 .status-disconnected {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
 }
 
 
@@ -76,28 +76,28 @@
 
 .sensor-card {
   padding: 24px;
-  background: #f8f7f9;
-  border: 1px solid #dce3ed;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 }
 
 .sensor-card h3 {
   margin: 0;
   font-size: 16px;
-  color: #526174;
+  color: var(--color-muted);
 }
 
 .reading {
   margin: 16px 0;
   font-size: 32px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--color-ink);
 }
 
 .sensor-description {
   margin: 0;
   font-size: 14px;
-  color: #64748b;
+  color: var(--color-muted);
 }
 
 
@@ -105,8 +105,8 @@
 
 .window-controls {
   padding: 24px;
-  background: #f8f7f9;
-  border: 1px solid #dce3ed;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .window-controls p {
-  color: #526174;
+  color: var(--color-muted);
 }
 
 \\ Window Slider
@@ -134,14 +134,14 @@
   display: block;
   width: 100%;
   margin: 16px 0 8px;
-  accent-color: #365edc;
+  accent-color: var(--color-primary);
 }
 
 .range-labels {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  color: #64748b;
+  color: var(--color-muted);
   font-size: 14px;
 }
 
@@ -161,26 +161,28 @@
   padding: 12px 20px;
   border: none;
   border-radius: 8px;
-  color: white;
+  color: var(--color-on-primary);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 .open-button {
-  background: #365edc;
+  background: var(--color-primary);
 }
 
 .open-button:hover {
-  background: #284bb8;
+  background: var(--color-primary-hover);
 }
 
-.close-button {
-  background: #475569;
+.button-row .close-button {
+  border: 1px solid var(--color-control-border);
+  background: var(--color-neutral);
+  color: var(--color-ink);
 }
 
-.close-button:hover {
-  background: #334155;
+.button-row .close-button:hover {
+  background: var(--color-border);
 }
 
 /* Demo notification */
@@ -189,7 +191,7 @@
   margin-top: 20px;
   font-size: 13px;
   font-style: italic;
-  color: #64748b;
+  color: var(--color-muted);
 }
 
 /* RESPONSIVE DESIGN */

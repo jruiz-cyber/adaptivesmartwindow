@@ -1,0 +1,93 @@
+.settings-panels {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.settings-card {
+  display: grid;
+  gap: 10px;
+}
+
+.settings-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.settings-status {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-neutral);
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.settings-status-active {
+  background: var(--color-mint);
+  color: var(--color-success);
+}
+
+.settings-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.settings-detail {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--color-page);
+  overflow-wrap: anywhere;
+}
+
+.settings-detail dt {
+  margin-bottom: 4px;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settings-detail dd {
+  margin: 0;
+}
+
+.settings-device-id {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-device-id button {
+  flex-shrink: 0;
+  padding-inline: 12px;
+}
+
+.settings-page .settings-field-help {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-feedback {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.settings-feedback:empty {
+  position: absolute;
+}
+
+@media (min-width: 720px) {
+  .settings-panels {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
