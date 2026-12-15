@@ -76,8 +76,8 @@ export default function Weather() {
     }
 
     fetchWeather();
-    // Update the weather every 10 minutes while this page is open.
-    const interval = setInterval(fetchWeather, 10 * 60 * 1000);
+    // Update the weather every 15 minutes while this page is open.
+    const interval = setInterval(fetchWeather, 15 * 60 * 1000);
 
     // Cancel pending requests and timers when changing pages.
     return () => {

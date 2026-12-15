@@ -78,6 +78,28 @@
   color: var(--color-muted);
 }
 
+.header .account-avatar {
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+@media (max-width: 940px) {
+  .header .nav-buttons {
+    order: 1;
+    width: 100%;
+  }
+
+  .header .nav-btn {
+    flex: 1;
+  }
+
+  .header h1 {
+    flex: 1;
+  }
+}
+
 .sensor-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

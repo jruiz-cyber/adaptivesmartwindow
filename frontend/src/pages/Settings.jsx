@@ -2,85 +2,6 @@ import { useState } from 'react';
 import '../styles/Feature.css';
 import '../styles/Settings.css';
 
-const SESSION_KEY = 'adaptive-window-demo-email';
-
-function readSessionEmail() {
-  try {
-    return sessionStorage.getItem(SESSION_KEY) ?? '';
-  } catch {
-    return '';
-  }
-}
-
-function AccountSettings() {
-  const [sessionEmail, setSessionEmail] = useState(readSessionEmail);
-  const [email, setEmail] = useState('');
-  const [feedback, setFeedback] = useState(null);
-
-  function signIn(event) {
-    event.preventDefault();
-    const address = email.trim();
-    try {
-      sessionStorage.setItem(SESSION_KEY, address);
-      setSessionEmail(address);
-      setEmail('');
-      setFeedback({ text: 'Signed in for this tab.' });
-    } catch {
-      setFeedback({ error: true, text: 'This browser could not save the demo session.' });
-    }
-  }
-
-  function signOut() {
-    try {
-      sessionStorage.removeItem(SESSION_KEY);
-      setSessionEmail('');
-      setFeedback({ text: 'Signed out.' });
-    } catch {
-      setFeedback({ error: true, text: 'This browser could not end the demo session.' });
-    }
-  }
-
-  return (
-    <section className="feature-card settings-card" aria-labelledby="account-heading">
-      <div className="settings-card-heading">
-        <h3 id="account-heading">Account</h3>
-        <span className={`settings-status${sessionEmail ? ' settings-status-active' : ''}`}>
-          {sessionEmail ? 'Signed in (demo)' : 'Signed out'}
-        </span>
-      </div>
-      <p className="muted" id="session-details">
-        Demo sign-in uses your email for this browser tab.
-      </p>
-
-      {sessionEmail ? (
-        <div className="settings-form">
-          <dl className="settings-detail">
-            <dt>Email address</dt>
-            <dd>{sessionEmail}</dd>
-          </dl>
-          <div className="settings-actions">
-            <button type="button" className="secondary-button" onClick={signOut}>Sign Out</button>
-          </div>
-        </div>
-      ) : (
-        <form className="settings-form" onSubmit={signIn}>
-          <div>
-            <label className="field-label" htmlFor="account-email">Email address</label>
-            <input id="account-email" name="email" type="email" autoComplete="email"
-              placeholder="you@example.com" maxLength={254} required value={email}
-              aria-describedby="session-details"
-              onChange={(event) => { setEmail(event.target.value); setFeedback(null); }} />
-          </div>
-          <div className="settings-actions">
-            <button type="submit">Sign In</button>
-          </div>
-        </form>
-      )}
-      <SettingsFeedback feedback={feedback} />
-    </section>
-  );
-}
-
 function DeviceSettings({ device, deviceConnected, onSave }) {
   const [draft, setDraft] = useState(device);
   const [feedback, setFeedback] = useState(null);
@@ -162,11 +83,10 @@ export default function Settings({ device, deviceConnected, onSaveDevice }) {
       <div className="page-heading">
         <div>
           <h2 id="settings-heading">Settings</h2>
-          <p>Manage your sign-in and identify your smart window.</p>
+          <p>Manage your window name and device ID.</p>
         </div>
       </div>
       <div className="settings-panels">
-        <AccountSettings />
         <DeviceSettings device={device} deviceConnected={deviceConnected} onSave={onSaveDevice} />
       </div>
     </section>

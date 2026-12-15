@@ -1,0 +1,63 @@
+.account-menu {
+  position: relative;
+}
+
+.account-dropdown,
+.account-dialog {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 36px rgb(17 75 65 / 16%);
+}
+
+.account-dropdown {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 168px;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.account-dropdown button,
+.account-dialog .account-close {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.account-dropdown button {
+  width: 100%;
+  text-align: left;
+  padding-inline: 14px;
+}
+
+.account-dropdown button:hover,
+.account-dialog .account-close:hover {
+  background: var(--color-mint);
+}
+
+.account-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: clamp(16px, 4vw, 28px);
+  border-radius: 18px;
+}
+
+.account-dialog::backdrop {
+  background: rgb(10 38 31 / 45%);
+}
+
+.account-dialog .account-close {
+  width: 44px;
+  padding: 0;
+  font-size: 26px;
+}
+
+.account-dialog .settings-form,
+.account-dialog h2 {
+  margin: 0;
+}
+
+.account-dialog .settings-actions button {
+  width: 100%;
+}

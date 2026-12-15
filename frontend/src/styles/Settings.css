@@ -1,4 +1,5 @@
 .settings-panels {
+  max-width: 660px;
   display: grid;
   gap: 16px;
   align-items: start;
@@ -86,8 +87,9 @@
   position: absolute;
 }
 
-@media (min-width: 720px) {
-  .settings-panels {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  }
+
+.settings-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }

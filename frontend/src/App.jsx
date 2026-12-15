@@ -7,6 +7,7 @@ import Schedules from './pages/Schedules';
 import Sensors from './pages/Sensors';
 import Weather from './pages/Weather';
 import Settings from './pages/Settings';
+import AccountMenu from './components/AccountMenu';
 
 import './App.css';
 
@@ -80,6 +81,7 @@ export default function App() {
           ))}
 
         </nav>
+        <AccountMenu />
       </header>
 
       {/* Display the selected page */}
