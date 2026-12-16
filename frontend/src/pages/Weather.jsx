@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import WeatherPreferences from '../components/WeatherPreferences';
 import '../styles/Weather.css';
 
 // Phoenix, Arizona coordinates. The API's timezone keeps forecast dates local.
@@ -144,6 +145,14 @@ export default function Weather() {
             <section className="weather-card"><h3>Recent Rain</h3><p className="weather-stat">{typeof current.rain === 'number' ? `${current.rain.toFixed(2)} in` : '—'}</p><p className="weather-muted">API current interval</p></section>
           </div>
 
+        </>
+      )}
+
+      {/* If a refresh fails, keep the controls available and skip the outdated readings. */}
+      <WeatherPreferences current={error ? null : current} />
+
+      {current && (
+        <>
           <section className="weather-rain-panel" aria-label="Rain monitoring">
             <div className="weather-rain-title">
               <h3>Rain Monitoring</h3>

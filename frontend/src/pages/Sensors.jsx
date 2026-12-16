@@ -60,7 +60,7 @@ export default function Sensors() {
           <p>Set the indoor temperature and humidity limits for automatic window control.</p>
         </div>
       </div>
-      <p className="info-note">This browser stores your automation preferences. Sensor readings appear on the Home Dashboard.</p>
+      <p className="info-note"></p>
 
       <form onSubmit={saveLimits}>
         <div className="settings-grid">

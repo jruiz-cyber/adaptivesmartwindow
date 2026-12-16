@@ -229,3 +229,83 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Weather preferences */
+.weather-preferences {
+  margin-bottom: 18px;
+}
+
+.weather-preferences h3 {
+  color: var(--color-ink);
+  font-size: 22px;
+}
+
+.weather-preferences p {
+  margin: 8px 0 16px;
+  line-height: 1.5;
+}
+
+/* Fit as many choices as the screen allows, stacking them on narrow screens. */
+.weather-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+.weather-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+}
+
+/* Highlight the conditions the user wants to watch. */
+.weather-choice.selected {
+  border-color: var(--color-primary);
+  background: var(--color-mint);
+}
+
+.weather-choice label {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.weather-choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.weather-choice select {
+  min-height: 38px;
+  padding: 4px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: inherit;
+  font-size: 14px;
+}
+
+.weather-choice select:disabled {
+  border-color: var(--color-border);
+  color: var(--color-muted);
+}
+
+/* Set the current recommendation apart from the controls. */
+.weather-preferences .weather-recommendation {
+  margin: 16px 0 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--color-sky);
+  color: var(--color-sky-ink);
+  font-weight: 600;
+}

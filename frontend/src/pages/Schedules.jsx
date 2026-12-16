@@ -163,7 +163,7 @@ export default function Schedules() {
                 <div className="schedule-title-row">
                   <h3>{schedule.name}</h3>
                   <span className={`status-chip ${schedule.enabled ? 'status-on' : 'status-off'}`}>
-                    {schedule.enabled ? 'Enabled' : 'Paused'}
+                    {schedule.enabled ? 'Enabled' : 'Disabled'}
                   </span>
                 </div>
                 <p className="muted">{DAYS.filter(([id]) => schedule.days.includes(id)).map(([, label]) => label).join(', ')}</p>
